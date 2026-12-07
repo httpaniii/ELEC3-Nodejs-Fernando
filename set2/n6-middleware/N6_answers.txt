@@ -1,0 +1,8 @@
+Middleware is a function that runs between the arrival of a request and the sending of a final response.
+It can inspect or modify the request and response, perform validation or logging, and decide whether to continue.
+In this native Node.js server, each request enters the runMiddleware dispatcher before reaching the route handler.
+The logger middleware records the HTTP method, URL, and current date and time for every incoming request.
+After logging, logger calls next() so the request can move to the next middleware function.
+The jsonHeader middleware adds the application/json content type to the response.
+It also calls next(), allowing the request to continue to the routes function.
+This middleware chain keeps logging and header behavior separate from the CRUD route logic.
